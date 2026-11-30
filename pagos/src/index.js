@@ -18,7 +18,8 @@ const FACTOR_TARJETA = 0.78;   // precio con tarjeta = precio real / 0,78 (22% O
 const CUOTAS = 3;              // cuotas sin interés que ofrece la cuenta
 const MP_API = "https://api.mercadopago.com";
 
-const precioLista = (n) => Math.ceil(n / FACTOR_TARJETA / 100) * 100;
+// Igual que en la web: múltiplo de $300 → cuotas redondas (múltiplo de $100)
+const precioLista = (n) => Math.ceil(n / FACTOR_TARJETA / (CUOTAS * 100)) * CUOTAS * 100;
 
 export default {
   async fetch(request, env) {

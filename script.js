@@ -17,6 +17,7 @@ const productos = [
     nombre: "Torpedo Avejentado — Virola Ancha Premium",
     descripcion: "Torpedo de calabaza avejentada con virola ancha de alpaca cincelada a mano con hojas, y base con patas forradas. Tiene boca ancha, ideal para cebar cómodo y armar bien la montañita. Una pieza premium para lucirse en la ronda. Bombilla no incluida.",
     precio: 85000,
+    descuento: 6000,               // ← promo Día del Mate
     stock: 3,
     imagen: "img/torpedo_avejentado_virola_ancha.jpg",
     categoria: "Mates",
@@ -33,7 +34,7 @@ const productos = [
     nombre: "Torpedo Criollo — Base Canasta Premium, Cincelado al Lacre",
     descripcion: "Torpedo criollo con base canasta premium y virola cincelada al lacre. Terminación de alta gama, con guarda plateada trabajada a mano. Bombilla no incluida.",
     precio: 50000,
-    descuento: 2000,               // ← promo de lanzamiento
+    descuento: 3000,               // ← promo Día del Mate
     stock: 3,
     imagen: "img/torpedo_base_canasta.jpg",
     categoria: "Mates",
@@ -50,6 +51,7 @@ const productos = [
     nombre: "Torpedo Avejentado — Sol de Mayo, Cincelado al Lacre",
     descripcion: "Torpedo de calabaza avejentada con virola plateada cincelada al lacre y aplique de Sol de Mayo en bronce. Una pieza con identidad bien argentina. Bombilla no incluida.",
     precio: 60000,
+    descuento: 10001,               // ← promo Día del Mate
     stock: 0,
     imagen: "img/torpedo_avejentado_sol_de_mayo.jpg",
     categoria: "Mates",
@@ -66,7 +68,6 @@ const productos = [
     nombre: "Torpedo al Lacre — Negro",
     descripcion: "Torpedo de calabaza en negro mate, con virola plateada cincelada con motivos florales. Elegante y con mucho carácter. Bombilla no incluida.",
     precio: 48000,
-    descuento: 3000,               // ← promo de lanzamiento
     stock: 0,
     imagen: "img/torpedo_negro.jpg",
     categoria: "Mates",
@@ -99,7 +100,7 @@ const productos = [
     nombre: "Torpedo Cuero Crudo — Cincelado al Lacre",
     descripcion: "Torpedo de calabaza con cuero crudo natural y virola plateada cincelada al lacre, con motivos florales. Costura en tiento. Bombilla no incluida.",
     precio: 60000,
-    descuento: 5000,               // ← promo de lanzamiento
+    descuento: 3000,               // ← promo Día del Mate
     stock: 2,
     imagen: "img/torpedo_cuero_crudo_lacre.jpg",
     categoria: "Mates",
@@ -116,6 +117,7 @@ const productos = [
     nombre: "Torpedo Uruguayo — Apliques en Bronce",
     descripcion: "Torpedo uruguayo de calabaza negra con guarda cincelada plateada y apliques en bronce dorado. La combinación de plata y bronce le da un carácter único. Bombilla no incluida.",
     precio: 54000,
+    descuento: 4001,               // ← promo Día del Mate
     stock: 1,
     imagen: "img/torpedo_uruguayo_v2.jpg",
     categoria: "Mates",
@@ -164,7 +166,6 @@ const productos = [
     nombre: "Camionero Criollo Cincelado",
     descripcion: "Camionero de calabaza con base de cuero crudo trenzado tipo canasta y virola plateada cincelada con motivos florales. Boca ancha, terminación prolija. Bombilla no incluida.",
     precio: 46000,
-    descuento: 4000,               // ← promo de lanzamiento
     stock: 0,
     imagen: "img/camionero_cincelado_v2.jpg",
     categoria: "Mates",
@@ -537,6 +538,7 @@ const productos = [
     nombre: "Canasta Cuero Crudo",
     descripcion: "Canasta de mano en cuero ancho de Laguna, forrada en gamuza por dentro. Asas trenzadas a mano, resistentes y con mucho estilo. Ideal para llevar todo el set de mate junto — yerba, bombilla y termo — con onda y prolijidad.",
     precio: 70000,
+    descuento: 5000,               // ← promo Día del Mate
     stock: 5,
     imagen: "img/canasta_cuero_crudo.jpg",
     categoria: "Materas",
@@ -663,8 +665,8 @@ const destacado = {
 //    Después vuelven solos al precio normal.
 // ═══════════════════════════════════════════════════════
 const PROMO = {
-  titulo: "Ofertas limitadas",
-  hasta: "2026-10-23T20:01:00-03:00",
+  titulo: "Día del Mate",
+  hasta: "2026-12-01T23:59:00-03:00",
 };
 const promoActiva = () => Date.now() < new Date(PROMO.hasta).getTime();
 const tieneDescuento = (p) => !!(p && p.descuento && promoActiva() && p.stock > 0);
@@ -686,15 +688,17 @@ const modoTarjeta = (() => {
     return TARJETA_ACTIVA || sessionStorage.getItem("mrTarjeta") === "1";
   } catch { return TARJETA_ACTIVA; }
 })();
-const precioLista = (n) => Math.ceil(n / FACTOR_TARJETA / 100) * 100;
+// Precio con tarjeta redondeado hacia arriba a un múltiplo de $300 → cada cuota queda en un número redondo (múltiplo de $100)
+const precioLista = (n) => Math.ceil(n / FACTOR_TARJETA / (CUOTAS * 100)) * CUOTAS * 100;
 
 const precioHtml = (p) => {
   if (!modoTarjeta) return tieneDescuento(p)
     ? `<s class="precio-antes">${fmt(p.precio)}</s>${fmt(precioDe(p))}`
     : fmt(p.precio);
   const real = precioDe(p), lista = precioLista(real);
-  return `<s class="pl-tachado">${fmt(lista)}</s>`
-    + `<span class="pl-transfer"><span class="pl-t-row"><b>${fmt(real)}</b><i>${OFF_TRANSFERENCIA}% OFF</i></span><span class="pl-t-txt">por transferencia</span></span>`
+  const promo = tieneDescuento(p);
+  return (promo ? `<s class="pl-tachado">Antes ${fmt(p.precio)}</s>` : `<s class="pl-tachado">${fmt(lista)}</s>`)
+    + `<span class="pl-transfer"><span class="pl-t-row"><b>${fmt(real)}</b><i${promo ? ' class="pl-promo"' : ""}>${promo ? PROMO.titulo : `${OFF_TRANSFERENCIA}% OFF`}</i></span><span class="pl-t-txt">por transferencia</span></span>`
     + `<span class="pl-cuotas">${CUOTAS} cuotas de ${fmt(Math.round(lista / CUOTAS))}</span>`;
 };
 
@@ -814,12 +818,19 @@ function initPromo() {
   const hayPromo = promoActiva() && productos.some(tieneDescuento);
   if (banner) banner.hidden = !hayPromo;
   if (!hayPromo) return;
+  const maxAhorro = Math.max(...productos.filter(tieneDescuento).map(p => p.descuento));
+  const bar = document.createElement("a");
+  bar.href = "#productos"; bar.className = "anuncio-bar"; bar.id = "anuncio-bar";
+  bar.innerHTML = `<span><b>${PROMO.titulo}</b> · ahorrá hasta ${fmt(maxAhorro)} en torpedos y canasta</span><span class="anuncio-cuenta">Termina en <b data-cuenta-corta></b></span>`;
+  document.body.prepend(bar); document.body.classList.add("con-anuncio");
   const tick = () => {
     const falta = new Date(PROMO.hasta).getTime() - Date.now();
     if (falta <= 0) { location.reload(); return; }
     const h = Math.floor(falta / 3600000), m = Math.floor(falta / 60000) % 60, s = Math.floor(falta / 1000) % 60;
     const txt = `quedan ${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
     document.querySelectorAll("[data-cuenta-promo]").forEach(el => el.textContent = txt);
+    const corta = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    document.querySelectorAll("[data-cuenta-corta]").forEach(el => el.textContent = corta);
   };
   tick(); setInterval(tick, 1000);
   document.getElementById("promo-ver")?.addEventListener("click", (e) => {
@@ -832,6 +843,7 @@ function initPromo() {
 // 🧱 RENDER PRODUCTOS
 // ═══════════════════════════════════════════════════════
 function grupoDe(p) {
+  if (tieneDescuento(p)) return `Promo ${PROMO.titulo}`;
   if (p.categoria === "Mates") {
     if (p.etiqueta === "Combo") return "Combos";
     if (/^torpedo/i.test(p.nombre)) return "Torpedos";
@@ -866,7 +878,11 @@ function renderizarProductos(categoria = "Todos") {
     if (g !== grupoAnt) {
       const h = document.createElement("div");
       h.className = "grid-grupo";
-      h.innerHTML = `<h3>${g}</h3><span>${disponibles.filter(x => grupoDe(x) === g).length}</span>`;
+      const esPromo = g === `Promo ${PROMO.titulo}`;
+      if (esPromo) h.classList.add("grid-grupo--promo");
+      h.innerHTML = esPromo
+        ? `<h3>${g}</h3><span class="grupo-cuenta">Termina en <b data-cuenta-corta></b></span>`
+        : `<h3>${g}</h3><span>${disponibles.filter(x => grupoDe(x) === g).length}</span>`;
       grid.appendChild(h); grupoAnt = g;
     }
     grid.appendChild(crearCard(p, i));
@@ -901,7 +917,7 @@ function crearCard(p, i) {
   else if (pronto) badgeStock = llegaTexto(p)
     ? `<span class="badge-stock badge-llega">Llega el ${llegaTexto(p)}</span>`
     : `<span class="badge-stock badge-pronto">Próximamente</span>`;
-  else if (tieneDescuento(p)) badgeStock = `<span class="badge-stock badge-promo">${porcentajeDe(p)}% OFF</span>`;
+  else if (tieneDescuento(p)) badgeStock = `<span class="badge-stock badge-promo">Ahorrás ${fmt(p.descuento)}</span>`;
   else if (p.mostrarStock) badgeStock = `<span class="badge-stock">${p.stock === 1 ? "Última unidad" : `Quedan ${p.stock}`}</span>`;
 
   const enPedido = carrito.find(x => x.id === p.id);
@@ -1050,7 +1066,7 @@ function abrirModalProducto(id) {
       <p class="mp-cat">${p.etiqueta || p.categoria}</p>
       <h2 class="mp-nombre">${p.nombre}</h2>
       <p class="mp-precio">${precioHtml(p)}</p>
-      ${tieneDescuento(p) ? `<p class="mp-promo">${PROMO.titulo} · ${porcentajeDe(p)}% OFF · <span data-cuenta-promo></span></p>` : ""}
+      ${tieneDescuento(p) ? `<p class="mp-promo">${PROMO.titulo} · ahorrás ${fmt(p.descuento)} · termina en <span data-cuenta-corta></span></p>` : ""}
       ${encargo ? `<p class="mp-encargo"><strong>Por encargo</strong> · La pedimos especialmente para vos y te la tenemos en pocos días. Escribinos y coordinamos.</p>` : ""}
       ${agotado ? `<p class="mp-pronto">${llegaTexto(p) ? `Llega el ${llegaTexto(p)} · avisame y te escribimos` : "Próximamente · vuelve pronto"}</p>` : ""}
       <p class="mp-desc">${p.descripcion}</p>
