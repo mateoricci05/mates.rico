@@ -165,7 +165,7 @@ const productos = [
     descripcion: "Camionero de calabaza con base de cuero crudo trenzado tipo canasta y virola plateada cincelada con motivos florales. Boca ancha, terminación prolija. Bombilla no incluida.",
     precio: 46000,
     descuento: 4000,               // ← promo de lanzamiento
-    stock: 3,
+    stock: 0,
     imagen: "img/camionero_cincelado_v2.jpg",
     categoria: "Mates",
     features: [
@@ -197,7 +197,7 @@ const productos = [
     nombre: "Imperial Negro — Guarda Cincelada Plateada",
     descripcion: "Imperial de calabaza en negro mate con guarda cincelada plateada. Cuerpo oscuro, detalles finos. Bombilla no incluida.",
     precio: 30000,
-    stock: 5,
+    stock: 0,
     imagen: "img/imperial_negro_v2.jpg",
     categoria: "Mates",
     features: [
