@@ -1768,7 +1768,7 @@ body.con-tarjeta .pago-opciones { grid-template-columns:1fr 1fr !important; }
 .con-anuncio .navbar{top:34px}
 .con-anuncio #modal-producto-overlay,.con-anuncio .modal-overlay{top:0}
 @media (max-width:640px){.anuncio-bar{font-size:.72rem;gap:8px}.anuncio-bar>span:first-child{overflow:hidden;text-overflow:ellipsis}}
-@media (max-width:380px){.anuncio-bar>span:first-child{display:none}.anuncio-cuenta::before{content:"Día del Mate · ";font-weight:700}}
+@media (max-width:380px){.anuncio-bar>span:first-child{display:none}.anuncio-cuenta::before{content:"Navidad · ";font-weight:700}}
 .badge-promo{background:#e9c46a!important;color:#1a1a1a!important;font-weight:700}
 .grid-grupo--promo{border-bottom-color:#e9c46a!important}
 .grid-grupo--promo h3{color:#e9c46a!important}
@@ -1778,3 +1778,35 @@ body.con-tarjeta .pago-opciones { grid-template-columns:1fr 1fr !important; }
 .mp-promo span{font-variant-numeric:tabular-nums}
 .con-anuncio .filtros-bar{top:103px}
 @media (max-width:768px){.con-anuncio .filtros-bar{top:103px}}
+
+/* ===== Navidad: gorrito sobre la "o" de rico ===== */
+.hero-logo-text{position:relative;display:block;width:min(560px,86vw);margin:6px auto 0}
+.hero-logo-text .logo-img{width:100%!important;margin:0!important}
+.gorro-navidad{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+
+/* ===== Regalos con la compra ===== */
+.regalos-box{margin:10px 0 4px;padding:12px;border-radius:12px;border:1px dashed rgba(233,196,106,.55);background:rgba(233,196,106,.08);display:flex;flex-direction:column;gap:9px}
+.regalo-ganado{display:flex;align-items:center;gap:8px;font-size:.86rem;color:#f1ebe0}
+.regalo-ganado b{color:#e9c46a}
+.regalo-ico{font-size:1rem}
+.regalo-gratis{margin-left:auto;font-size:.68rem;font-weight:800;background:#e9c46a;color:#1a1a1a;padding:2px 7px;border-radius:10px}
+.regalo-prox{font-size:.8rem;color:var(--gris-med)}
+.regalo-prox b{color:#f1ebe0}
+.regalo-barra{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
+.regalo-barra i{display:block;height:100%;background:#e9c46a;border-radius:6px}
+.mp-regalo{font-size:.85rem;color:#f1ebe0;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.35);border-radius:10px;padding:8px 12px;margin:8px 0}
+.mp-regalo b{color:#e9c46a}
+.regalo-ico{width:16px;height:16px;color:#e9c46a;flex:0 0 16px}.mp-regalo svg{width:15px;height:15px;color:#e9c46a;vertical-align:-2px;margin-right:4px}
+.logo-gorro{position:relative;display:inline-block;line-height:0}.logo-gorro .logo-img{display:block}
+
+/* ===== Nieve ===== */
+.nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.nieve i{position:absolute;top:-10px;border-radius:50%;background:#f6f1e7;filter:blur(.3px);animation-name:nieve-cae,nieve-va;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate;will-change:transform}
+@keyframes nieve-cae{to{top:105%}}
+@keyframes nieve-va{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+#inicio{position:relative}
+#inicio>*:not(.nieve),#splash>*:not(.nieve){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.nieve{display:none}}
+.grid-grupo--promo{flex-wrap:wrap;row-gap:4px}
+.grupo-cuenta{white-space:nowrap}
+@media (max-width:420px){.grid-grupo--promo h3{font-size:1.25rem}.grupo-cuenta{font-size:.72rem!important}}

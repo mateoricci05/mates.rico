@@ -41,14 +41,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=202611301511" />
+  <link rel="stylesheet" href="styles.css?v=202612041716" />
 </head>
 <body>
 
   <!-- ══════════════ SPLASH SCREEN ══════════════ -->
   <div class="splash" id="splash">
     <div class="splash-inner">
-      <p class="splash-logo"><img src="img/logo-chico.png" alt="mates.rico" class="logo-img" width="640" height="106"/></p>
+      <p class="splash-logo"><span class="logo-gorro"><img src="img/logo-chico.png" alt="mates.rico" class="logo-img" width="640" height="106"/><svg class="gorro-navidad" viewBox="0 0 1265 209" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="gRojo2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01b38"/><stop offset="1" stop-color="#a50d24"/></linearGradient></defs>
+          <g transform="translate(1186 74) rotate(14) scale(0.8) translate(-1186 -74)">
+          
+          <path d="M1132 84 C1132 40,1160 10,1204 10 C1244 11,1270 44,1280 112 C1270 104,1260 100,1252 100 C1248 92,1246 86,1244 82 Q1188 50 1132 84 Z" fill="url(#gRojo2)"/>
+          <path d="M1204 10 C1244 11,1270 44,1280 112 C1270 104,1260 100,1252 100 C1246 60,1230 30,1204 10 Z" fill="#7d0a1c" opacity=".45"/>
+          <path d="M1123 99 C1139 79,1161 69,1186 67 C1211 69,1233 79,1249 99" fill="none" stroke="#f6f1e7" stroke-width="24" stroke-linecap="round"/>
+          <circle cx="1281" cy="116" r="15" fill="#f6f1e7"/>
+        </g>
+        </svg></span></p>
       <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     </div>
   </div>
@@ -87,16 +96,25 @@
       <p class="hero-tag"> Río Ceballos, Córdoba</p>
       <h1 class="hero-title">
         SOMOS<br/>
-        <span class="hero-logo-text"><img src="img/logo.png" alt="mates.rico" class="logo-img" width="1265" height="209"/></span>
+        <span class="hero-logo-text"><img src="img/logo.png" alt="mates.rico" class="logo-img" width="1265" height="209"/><svg class="gorro-navidad" viewBox="0 0 1265 209" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="gRojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01b38"/><stop offset="1" stop-color="#a50d24"/></linearGradient></defs>
+          <g transform="translate(1186 74) rotate(14) scale(0.8) translate(-1186 -74)">
+          
+          <path d="M1132 84 C1132 40,1160 10,1204 10 C1244 11,1270 44,1280 112 C1270 104,1260 100,1252 100 C1248 92,1246 86,1244 82 Q1188 50 1132 84 Z" fill="url(#gRojo)"/>
+          <path d="M1204 10 C1244 11,1270 44,1280 112 C1270 104,1260 100,1252 100 C1246 60,1230 30,1204 10 Z" fill="#7d0a1c" opacity=".45"/>
+          <path d="M1123 99 C1139 79,1161 69,1186 67 C1211 69,1233 79,1249 99" fill="none" stroke="#f6f1e7" stroke-width="24" stroke-linecap="round"/>
+          <circle cx="1281" cy="116" r="15" fill="#f6f1e7"/>
+        </g>
+        </svg></span>
       </h1>
       <p class="hero-sub">Piezas únicas, yerbas seleccionadas y kits listos para regalar.<br/> Cada mate con historia para contar.</p>
       <a href="#dia-de-la-madre" class="hero-promo" data-solo-madre>
         <span>Ya está el <em>Box Día de la Madre</em></span> <i data-feather="arrow-down"></i>
       </a>
       <a href="#productos" class="promo-banner" id="promo-banner" hidden>
-        <span class="promo-banner-tit">Promo Día del Mate</span>
+        <span class="promo-banner-tit">Ofertas de Navidad</span>
         <span class="promo-banner-cuenta" data-cuenta-promo></span>
-        <span class="promo-banner-ver" id="promo-ver">Ver mates →</span>
+        <span class="promo-banner-ver" id="promo-ver">Ver ofertas →</span>
       </a>
       <div class="hero-actions">
         <a href="#productos" class="btn btn-primary">Ver productos</a>
@@ -582,6 +600,6 @@
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <script src="script.js?v=202611301511"></script>
+  <script src="script.js?v=202612041716"></script>
 </body>
 </html>
