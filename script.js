@@ -35,8 +35,7 @@ const productos = [
     descripcion: "Torpedo criollo con base canasta premium y virola cincelada al lacre. Terminación de alta gama, con guarda plateada trabajada a mano. Bombilla no incluida.",
     precio: 50000,
     descuento: 2100,               // ← Navidad: 47900
-    stock: 0,
-    llega: "2026-12-05",
+    stock: 5,
     imagen: "img/torpedo_base_canasta.jpg",
     categoria: "Mates",
     features: [
@@ -53,8 +52,7 @@ const productos = [
     descripcion: "Torpedo de calabaza avejentada con virola plateada cincelada al lacre y aplique de Sol de Mayo en bronce. Una pieza con identidad bien argentina. Bombilla no incluida.",
     precio: 60000,
     descuento: 2100,               // ← Navidad: 57900
-    stock: 0,
-    llega: "2026-12-05",
+    stock: 5,
     imagen: "img/torpedo_avejentado_sol_de_mayo.jpg",
     categoria: "Mates",
     features: [
@@ -184,7 +182,7 @@ const productos = [
     nombre: "Imperial Negro — Guarda Cincelada Plateada",
     descripcion: "Imperial de calabaza en negro mate con guarda cincelada plateada. Cuerpo oscuro, detalles finos. Bombilla no incluida.",
     precio: 30000,
-    stock: 0,
+    stock: 5,
     imagen: "img/imperial_negro_v2.jpg",
     categoria: "Mates",
     features: [
@@ -480,8 +478,7 @@ const productos = [
     descripcion: "Bombillón de alpaca 100% con cuerpo trenzado, virolas labradas y filtro cuchara. Pico ancho y cómodo, no se tapa. Un clásico que dura toda la vida.",
     precio: 31000,
     descuento: 1000,               // ← Navidad: 30000
-    stock: 0,
-    llega: "2026-12-05",
+    stock: 5,
     imagen: "img/bombillon_trenzado_alpaca.jpg",
     categoria: "Bombillas",
     features: [
@@ -552,8 +549,7 @@ const productos = [
     nombre: "Matera Color Negro",
     descripcion: "Matera de color negro. Costuras a mano, broches metálicos. Todo lo que necesitás para llevar tu ritual a cualquier lugar con estilo.",
     precio: 25000,
-    stock: 0,
-    llega: "2026-12-05",
+    stock: 5,
     imagen: "img/kit_matera_negra.jpg",
     categoria: "Materas",
     features: [
