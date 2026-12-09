@@ -18,7 +18,7 @@ const productos = [
     descripcion: "Torpedo de calabaza avejentada con virola ancha de alpaca cincelada a mano con hojas, y base con patas forradas. Tiene boca ancha, ideal para cebar cómodo y armar bien la montañita. Una pieza premium para lucirse en la ronda. Bombilla no incluida.",
     precio: 85000,
     descuento: 5100,               // ← Navidad: 79900
-    stock: 3,
+    stock: 2,
     imagen: "img/torpedo_avejentado_virola_ancha.jpg",
     categoria: "Mates",
     features: [
@@ -35,7 +35,7 @@ const productos = [
     descripcion: "Torpedo criollo con base canasta premium y virola cincelada al lacre. Terminación de alta gama, con guarda plateada trabajada a mano. Bombilla no incluida.",
     precio: 50000,
     descuento: 2100,               // ← Navidad: 47900
-    stock: 3,
+    stock: 2,
     imagen: "img/torpedo_base_canasta.jpg",
     categoria: "Mates",
     features: [
@@ -232,7 +232,7 @@ const productos = [
     descripcion: "Mate ranchero de madera con terminación bicolor natural. Cada pieza tiene su propia veta y manchas únicas — ningún ranchero es igual al otro. Bombilla no incluida.",
     precio: 37000,
     descuento: 3100,               // ← Navidad: 33900
-    stock: 5,
+    stock: 2,
     imagen: "img/mate_ranchero_v2.jpg",
     categoria: "Mates",
     features: [
@@ -281,7 +281,7 @@ const productos = [
     etiqueta: "Regalo",           // ← lo que dice la etiqueta de la foto (en vez de "Mates")
     descripcion: "El regalo perfecto para tu mamá: mate de algarrobo con su bombilla, una canastita tejida, vela, bombones y una tarjeta escrita. Llega armado en su caja, listo para dar.",
     precio: 50000,
-    stock: 4,
+    stock: 5,
     imagen: "img/box_dia_de_la_madre.jpg",
     categoria: "Mates",
     // Opciones para elegir antes de agregar (cambiá nombre e imagen de cada grabado)
@@ -307,7 +307,7 @@ const productos = [
     nombre: "Yerba Verdecita 1kg",
     descripcion: "Yerba Verdecita elaborada despalada, padrón uruguayo. Selección especial de Brasil y Argentina — suave al paladar, cebadas largas y aroma fresco.",
     precio: 8500,
-    stock: 5,
+    stock: 2,
     imagen: "img/yerba_verdecita.jpg",
     categoria: "Yerbas",
     features: [
@@ -373,7 +373,7 @@ const productos = [
     nombre: "Yerba Sara Coco 500g — Edición Limitada",
     descripcion: "Yerba Sara saborizada a coco, edición limitada. Libre de gluten, envase biopack sustentable. Ideal para quienes buscan un mate distinto y dulce.",
     precio: 9500,
-    stock: 5,
+    stock: 4,
     imagen: "img/yerba_sara_coco.jpg",
     categoria: "Yerbas",
     features: [
@@ -424,7 +424,7 @@ const productos = [
     nombre: "Bombilla Pico de Loro — Acero Inoxidable",
     descripcion: "Bombilla pico de loro de 16cm en acero inoxidable. El filtro que usan los materos de verdad — no tapa, no se dobla, dura años. Compatible con cualquier mate.",
     precio: 5000,
-    stock: 5,
+    stock: 3,
     imagen: "img/bombilla_acero.jpg",
     categoria: "Bombillas",
     features: [
@@ -459,7 +459,7 @@ const productos = [
     descripcion: "Bombillón de 16cm, combinación de alpaca y bronce, con cuerpo trenzado y filtro cuchara. Un brillo distinto para destacar en la ronda de mate.",
     precio: 32000,
     descuento: 2000,               // ← Navidad: 30000
-    stock: 5,
+    stock: 1,
     imagen: "img/bombillon_oro.jpg",
     categoria: "Bombillas",
     features: [
@@ -476,7 +476,7 @@ const productos = [
     descripcion: "Bombillón de alpaca 100% con cuerpo trenzado, virolas labradas y filtro cuchara. Pico ancho y cómodo, no se tapa. Un clásico que dura toda la vida.",
     precio: 31000,
     descuento: 1000,               // ← Navidad: 30000
-    stock: 5,
+    stock: 1,
     imagen: "img/bombillon_trenzado_alpaca.jpg",
     categoria: "Bombillas",
     features: [
@@ -531,7 +531,7 @@ const productos = [
     descripcion: "Canasta de mano en cuero ancho de Laguna, forrada en gamuza por dentro. Asas trenzadas a mano, resistentes y con mucho estilo. Ideal para llevar todo el set de mate junto — yerba, bombilla y termo — con onda y prolijidad.",
     precio: 70000,
     descuento: 2100,               // ← Navidad: 67900
-    stock: 5,
+    stock: 1,
     imagen: "img/canasta_cuero_crudo.jpg",
     categoria: "Materas",
     features: [
@@ -547,7 +547,7 @@ const productos = [
     nombre: "Matera Color Negro",
     descripcion: "Matera de color negro. Costuras a mano, broches metálicos. Todo lo que necesitás para llevar tu ritual a cualquier lugar con estilo.",
     precio: 25000,
-    stock: 5,
+    stock: 2,
     imagen: "img/kit_matera_negra.jpg",
     categoria: "Materas",
     features: [
