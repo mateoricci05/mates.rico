@@ -161,6 +161,7 @@ let productos = [];       // estado en la web
 let cambios = {};         // id -> {stock, llega, oculto, precio, oferta}
 let filtro = "todos", cat = "Todos", busca = "";
 let ultimoCommit = null;
+let venceLlave = null;
 
 const plata = n => "$" + Math.round(n).toLocaleString("es-AR");
 const hoy = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
@@ -169,6 +170,7 @@ const hoy = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
 async function gh(path, opt = {}) {
   const r = await fetch(API + path, { ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.headers || {}) }, cache: "no-store" });
   if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; try { e.body = await r.json() } catch {} throw e; }
+  const vence = r.headers.get("github-authentication-token-expiration"); if (vence) venceLlave = vence;
   return r.status === 204 ? null : r.json();
 }
 async function leerArchivo(nombre, ref) {
@@ -286,7 +288,7 @@ function renderApp() {
     <header><img src="../img/logo.png" alt="mates.rico">
       <div class="acc"><a class="icono" href="${WEB}" target="_blank" aria-label="Ver web">${ICON_WEB}</a><button class="icono" id="btnRef" aria-label="Actualizar">${ICON_REF}</button><button class="icono" id="btnCfg" aria-label="Ajustes">${ICON_CFG}</button></div>
     </header>
-    <div id="pubEstado"></div>
+    <div id="pubEstado"></div>${avisoVence()}
     <div class="resumen">
       ${["s", "p", "n", "o"].map(k => `<button class="res ${k} ${filtro === k ? "on" : ""}" data-f="${k}"><b>${cuenta[k]}</b><span>${ETQ[k]}</span></button>`).join("")}
     </div>
@@ -302,6 +304,12 @@ function renderApp() {
   $("#btnRef").onclick = recargar;
   $("#btnCfg").onclick = () => { if (confirm("¿Cerrar sesión en este teléfono? Vas a tener que pegar la llave de nuevo.")) { ls.del("mr_token"); token = null; renderConfig(); } };
   if (ultimoCommit) seguirPublicacion(ultimoCommit, true);
+}
+function avisoVence() {
+  if (!venceLlave) return "";
+  const dias = Math.round((new Date(venceLlave.replace(" UTC", "Z").replace(" ", "T")) - Date.now()) / 864e5);
+  if (!(dias <= 30)) return "";
+  return `<div class="estado-pub"><span class="pt"></span><span>Tu llave de GitHub vence en ${Math.max(dias, 0)} días. Creá una nueva y pegala tocando ⚙️.</span></div>`;
 }
 function renderLista() {
   const q = busca.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -492,7 +500,7 @@ function renderConfig(err) {
     <p>Se hace una sola vez en este teléfono. La app necesita una "llave" de GitHub para poder cambiar el stock de tu web.</p>
     <ol>
       <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com → crear llave</a> (iniciá sesión con tu cuenta <b>mateoricci05</b>).</li>
-      <li><b>Token name:</b> <code>app stock</code>. <b>Expiration:</b> elegí <code>Custom</code> → un año.</li>
+      <li><b>Token name:</b> <code>app stock</code>. <b>Expiration:</b> elegí <code>No expiration</code> (sin vencimiento). Si no aparece, poné la fecha más lejana que te deje.</li>
       <li><b>Repository access:</b> <code>Only select repositories</code> → elegí <code>mates.rico</code>.</li>
       <li>En <b>Permissions</b> → <b>Repository permissions</b>: poné <code>Contents</code> en <b>Read and write</b> y <code>Actions</code> en <b>Read-only</b>.</li>
       <li>Tocá <b>Generate token</b>, copiá el código que empieza con <code>github_pat_</code> y pegalo acá:</li>
