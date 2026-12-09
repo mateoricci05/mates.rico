@@ -199,7 +199,7 @@ const productos = [
     descripcion: "Coquito de calabaza curada, versión normal, sin apliques. Cómodo, liviano y con la forma de coco tradicional. Bombilla no incluida.",
     precio: 23000,
     descuento: 1100,               // ← Navidad: 21900
-    stock: 2,
+    stock: 3,
     imagen: "img/mate_coquito_v2.jpg",
     categoria: "Mates",
     features: [
