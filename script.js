@@ -35,7 +35,7 @@ const productos = [
     descripcion: "Torpedo criollo con base canasta premium y virola cincelada al lacre. Terminación de alta gama, con guarda plateada trabajada a mano. Bombilla no incluida.",
     precio: 50000,
     descuento: 2100,               // ← Navidad: 47900
-    stock: 5,
+    stock: 3,
     imagen: "img/torpedo_base_canasta.jpg",
     categoria: "Mates",
     features: [
@@ -52,7 +52,7 @@ const productos = [
     descripcion: "Torpedo de calabaza avejentada con virola plateada cincelada al lacre y aplique de Sol de Mayo en bronce. Una pieza con identidad bien argentina. Bombilla no incluida.",
     precio: 60000,
     descuento: 2100,               // ← Navidad: 57900
-    stock: 5,
+    stock: 2,
     imagen: "img/torpedo_avejentado_sol_de_mayo.jpg",
     categoria: "Mates",
     features: [
@@ -150,7 +150,7 @@ const productos = [
     nombre: "Camionero Criollo",
     descripcion: "Camionero de calabaza curada con base de cuero crudo natural, sin curtir ni teñir. Boca ancha, forma criolla clásica. Bombilla no incluida.",
     precio: 24000,
-    stock: 1,
+    stock: 3,
     imagen: "img/camionero_criollo_v3.jpg",
     categoria: "Mates",
     features: [
@@ -166,7 +166,7 @@ const productos = [
     nombre: "Imperial Algarrobo",
     descripcion: "Imperial de madera de algarrobo con guarda de acero inoxidable. Veta natural única en cada pieza — ningún mate es igual a otro. Disponible en tamaño chico y mediano.",
     precio: 30000,
-    stock: 5,
+    stock: 2,
     imagen: "img/imperial_algarrobo_v2.jpg",
     categoria: "Mates",
     features: [
@@ -182,7 +182,7 @@ const productos = [
     nombre: "Imperial Negro — Guarda Cincelada Plateada",
     descripcion: "Imperial de calabaza en negro mate con guarda cincelada plateada. Cuerpo oscuro, detalles finos. Bombilla no incluida.",
     precio: 30000,
-    stock: 5,
+    stock: 2,
     imagen: "img/imperial_negro_v2.jpg",
     categoria: "Mates",
     features: [
@@ -199,8 +199,7 @@ const productos = [
     descripcion: "Coquito de calabaza curada, versión normal, sin apliques. Cómodo, liviano y con la forma de coco tradicional. Bombilla no incluida.",
     precio: 23000,
     descuento: 1100,               // ← Navidad: 21900
-    stock: 5,
-    llega: "2026-11-14",
+    stock: 2,
     imagen: "img/mate_coquito_v2.jpg",
     categoria: "Mates",
     features: [
