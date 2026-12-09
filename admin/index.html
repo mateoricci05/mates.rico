@@ -318,13 +318,13 @@ function renderLista() {
     (!q || p.nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
   const el = $("#lista");
   if (!lista.length) { el.innerHTML = `<div class="vacio">No hay productos acá.</div>`; return; }
-  let html = "", g0 = null, n = 0;
+  let html = "", g0 = null, n = renderLista.yaAnimo ? 999 : 0;
   lista.sort((a, b) => ORDEN_GRUPOS.indexOf(grupoDe(a)) - ORDEN_GRUPOS.indexOf(grupoDe(b)) || a.orden - b.orden);
   for (const p of lista) {
     const g = grupoDe(p);
     if (g !== g0) { html += `<div class="grupo">${g}</div>`; g0 = g; }
     const e = estadoDe(p), precioF = p.precio - (p.descuento || 0);
-    html += `<div class="item ${cambios[p.id] ? "cambiado" : ""}" data-id="${p.id}" style="animation-delay:${Math.min(n++ * 25, 400)}ms">
+    html += `<div class="item ${cambios[p.id] ? "cambiado" : ""}" data-id="${p.id}" style="${n >= 999 ? "animation:none" : `animation-delay:${Math.min(n++ * 25, 400)}ms`}">
       <div class="foto ${e === "s" ? "" : "apagada"}" style="background-image:url('${mini(p)}')"></div>
       <div class="info"><div class="nom">${p.nombre}</div>
         <div class="pre">${p.descuento ? `<s>${plata(p.precio)}</s><span class="of">${plata(precioF)}</span>` : plata(p.precio)}</div>
@@ -333,15 +333,33 @@ function renderLista() {
     </div>`;
   }
   el.innerHTML = html;
+  renderLista.yaAnimo = true;
   el.querySelectorAll(".item").forEach(it => {
     const id = +it.dataset.id;
     it.onclick = () => abrirHoja(id);
     it.querySelectorAll(".stepper button").forEach(b => b.onclick = () => {
       const p = actual(productos.find(x => x.id === id));
       cambiar(id, "stock", Math.max(0, p.stock + +b.dataset.d));
-      refrescarItem(id);
+      actualizarItem(id);
     });
   });
+}
+/* actualiza solo una fila, sin redibujar la lista (evita parpadeos) */
+function actualizarItem(id) {
+  const it = document.querySelector(`.item[data-id="${id}"]`);
+  if (!it) return refrescarItem();
+  const p = actual(productos.find(x => x.id === id)), e = estadoDe(p);
+  it.classList.toggle("cambiado", !!cambios[id]);
+  it.querySelector(".stepper output").textContent = p.stock;
+  it.querySelector(".foto").classList.toggle("apagada", e !== "s");
+  it.querySelector(".pre").innerHTML = p.descuento ? `<s>${plata(p.precio)}</s><span class="of">${plata(p.precio - p.descuento)}</span>` : plata(p.precio);
+  const est = it.querySelector(".est"); est.className = "est " + e; est.textContent = etiquetaEstado(p);
+  actualizarContadores();
+  pintarPublicar();
+}
+function actualizarContadores() {
+  const cuenta = { s: 0, p: 0, n: 0, o: 0 }; productos.map(actual).forEach(p => cuenta[estadoDe(p)]++);
+  document.querySelectorAll(".res").forEach(b => b.querySelector("b").textContent = cuenta[b.dataset.f]);
 }
 function refrescarItem(id) {
   // re-render sin perder scroll
@@ -396,11 +414,11 @@ function abrirHoja(id) {
     const hd = $("#hDesh"); if (hd) hd.onclick = () => { delete cambios[id]; ls.set("mr_cambios", JSON.stringify(cambios)); pintar(); };
     const det = h.querySelector("details"); if (pintar.det) det.open = true; det.ontoggle = () => pintar.det = det.open;
   };
-  pintar.det = false;
+  pintar.det = false; cerrarHoja.id = id;
   pintar();
   $("#velo").classList.add("ver"); $("#hoja").classList.add("ver");
 }
-function cerrarHoja() { $("#velo").classList.remove("ver"); $("#hoja").classList.remove("ver"); refrescarItem(); }
+function cerrarHoja() { $("#velo").classList.remove("ver"); $("#hoja").classList.remove("ver"); if (cerrarHoja.id) actualizarItem(cerrarHoja.id); }
 $("#velo").onclick = cerrarHoja;
 
 /* ---------- publicar ---------- */

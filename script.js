@@ -283,7 +283,6 @@ const productos = [
     descripcion: "El regalo perfecto para tu mamá: mate de algarrobo con su bombilla, una canastita tejida, vela, bombones y una tarjeta escrita. Llega armado en su caja, listo para dar.",
     precio: 50000,
     stock: 4,
-    mostrarStock: true,           // ← este sí muestra "Quedan 4"
     imagen: "img/box_dia_de_la_madre.jpg",
     categoria: "Mates",
     // Opciones para elegir antes de agregar (cambiá nombre e imagen de cada grabado)
