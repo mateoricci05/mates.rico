@@ -131,6 +131,7 @@ const productos = [
   },
   {
     id: 19,
+    oculto: true,               // ← oculto desde la app
     nombre: "Torpedo Uruguayo Cincelado",
     descripcion: "Torpedo estilo uruguayo con guarda cincelada plateada y cuerpo negro. La forma más reconocida del litoral, con la elegancia del cincelado a mano. Bombilla no incluida.",
     precio: 42000,
