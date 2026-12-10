@@ -18,7 +18,7 @@ const productos = [
     descripcion: "Torpedo de calabaza avejentada con virola ancha de alpaca cincelada a mano con hojas, y base con patas forradas. Tiene boca ancha, ideal para cebar cómodo y armar bien la montañita. Una pieza premium para lucirse en la ronda. Bombilla no incluida.",
     precio: 85000,
     descuento: 5100,               // ← Navidad: 79900
-    stock: 2,
+    stock: 0,
     imagen: "img/torpedo_avejentado_virola_ancha.jpg",
     categoria: "Mates",
     features: [
