@@ -323,7 +323,7 @@ const productos = [
     id: 5,
     nombre: "Yerba Baldo 1kg",
     descripcion: "Yerba Baldo 1kg — sabor equilibrado, aroma intenso y cebadas largas. La preferida por los materos exigentes.",
-    precio: 11500,
+    precio: 12000,
     stock: 0,
     imagen: "img/yerba_baldo.jpg",
     categoria: "Yerbas",
@@ -387,7 +387,7 @@ const productos = [
     id: 24,
     nombre: "Yerba Baldo 5kg",
     descripcion: "Yerba Baldo en formato familiar de 5kg. Procedente de reservas naturales del Brasil. El mismo sabor equilibrado de siempre, en el tamaño que dura.",
-    precio: 55000,
+    precio: 57500,
     stock: 0,
     encargo: true,   // ← "Por encargo": no hay stock, se pide especialmente al cliente
     imagen: "img/baldo_5kg.jpg",
