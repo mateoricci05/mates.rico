@@ -308,7 +308,7 @@ const productos = [
     nombre: "Yerba Verdecita 1kg",
     descripcion: "Yerba Verdecita elaborada despalada, padrón uruguayo. Selección especial de Brasil y Argentina — suave al paladar, cebadas largas y aroma fresco.",
     precio: 8500,
-    stock: 2,
+    stock: 0,
     imagen: "img/yerba_verdecita.jpg",
     categoria: "Yerbas",
     features: [
@@ -324,7 +324,7 @@ const productos = [
     nombre: "Yerba Baldo 1kg",
     descripcion: "Yerba Baldo 1kg — sabor equilibrado, aroma intenso y cebadas largas. La preferida por los materos exigentes.",
     precio: 12000,
-    stock: 0,
+    stock: 5,
     imagen: "img/yerba_baldo.jpg",
     categoria: "Yerbas",
     features: [
@@ -405,7 +405,7 @@ const productos = [
     nombre: "Yerbera de Gamuza — Sol de Mayo",
     descripcion: "Yerbera de gamuza con el Sol de Mayo grabado y cierre. Entran 250g de yerba: ideal para llevar en la matera, el auto o la mochila sin que se te desparrame nada.",
     precio: 14000,
-    stock: 3,
+    stock: 0,
     imagen: "img/yerbera_gamuza_sol_de_mayo.jpg",
     categoria: "Materas",
     features: [
@@ -422,7 +422,7 @@ const productos = [
     nombre: "Bombilla Pico de Loro — Acero Inoxidable",
     descripcion: "Bombilla pico de loro de 16cm en acero inoxidable. El filtro que usan los materos de verdad — no tapa, no se dobla, dura años. Compatible con cualquier mate.",
     precio: 5000,
-    stock: 3,
+    stock: 0,
     imagen: "img/bombilla_acero.jpg",
     categoria: "Bombillas",
     features: [
@@ -677,16 +677,15 @@ document.addEventListener("DOMContentLoaded", () => {
 const PROMO = {
   titulo: "Navidad",
   vitrina: "Ofertas de Navidad",
-  barra: "Ofertas imperdibles de Navidad · regalos con tu compra",
+  barra: "🎁 Comprando más de $110.000 te llevás 1 kg de Yerba Baldo de regalo",
   hasta: "2026-12-24T23:59:00-03:00",
 };
 
 // 🎁 Regalos según la compra (precios por transferencia, sin envío). Se muestran en el pedido y en el mensaje.
 const REGALOS = [
-  { id: "bombilla", si: (c) => c.some(i => /^Torpedo/i.test(i.nombre)), texto: "Bombilla Pico de Loro de regalo por llevar un torpedo", corto: "Bombilla Pico de Loro" },
-  { id: "yerbera", desde: 100000, texto: "Yerbera de Gamuza Sol de Mayo de regalo", corto: "Yerbera de Gamuza Sol de Mayo" },
-  { id: "yerba", desde: 150000, texto: "1 kg de yerba de regalo", corto: "Yerba 1kg (aleatoria)" },
+  { id: "baldo", desde: 110000, texto: "1 kg de Yerba Baldo de regalo", corto: "Yerba Baldo 1kg" },
 ];
+const REGALO_DESDE = 110000;
 function regalosGanados() {
   if (!promoActiva()) return [];
   const sub = calcularTotal();
@@ -909,6 +908,14 @@ function renderizarProductos(categoria = "Todos") {
     h.className = "grid-grupo grid-grupo--promo";
     h.innerHTML = `<h3>${PROMO.vitrina || `Promo ${PROMO.titulo}`}</h3><span class="grupo-cuenta">Termina en <b data-cuenta-corta></b></span>`;
     grid.appendChild(h);
+    const rg = document.createElement("a");
+    rg.className = "regalo-promo"; rg.href = "#"; rg.setAttribute("aria-label", "Ver Yerba Baldo 1kg");
+    rg.innerHTML = `<img src="img/mini/yerba_baldo.jpg" alt="Yerba Baldo 1kg" loading="lazy">
+      <div class="regalo-promo-txt"><span class="regalo-promo-tag"><i data-feather="gift"></i> Regalo de Navidad</span>
+      <strong>Comprando más de ${fmt(REGALO_DESDE)}, te llevás <em>1 kg de Yerba Baldo</em> de regalo</strong>
+      <span class="regalo-promo-sub">Se suma solo a tu pedido · válido hasta el ${new Date(PROMO.hasta).getDate()}/12</span></div>`;
+    rg.addEventListener("click", (e) => { e.preventDefault(); const b = productos.find(x => x.id === 5); if (b && typeof abrirModalProducto === "function") abrirModalProducto(b.id); });
+    grid.appendChild(rg);
     enOferta.forEach((p, i) => grid.appendChild(crearCard(p, i, true)));
   }
   let grupoAnt = null;
@@ -1101,7 +1108,7 @@ function abrirModalProducto(id) {
       <p class="mp-cat">${p.etiqueta || p.categoria}</p>
       <h2 class="mp-nombre">${p.nombre}</h2>
       <p class="mp-precio">${precioHtml(p)}</p>
-      ${promoActiva() && /^Torpedo/i.test(p.nombre) && p.stock > 0 ? `<p class="mp-regalo"><i data-feather="gift"></i> Con este torpedo te llevás la <b>Bombilla Pico de Loro de regalo</b></p>` : ""}
+      ${promoActiva() && p.stock > 0 ? `<p class="mp-regalo"><i data-feather="gift"></i> Superando <b>${fmt(REGALO_DESDE)}</b> te llevás <b>1 kg de Yerba Baldo de regalo</b></p>` : ""}
       ${tieneDescuento(p) ? `<p class="mp-promo">Oferta imperdible de ${PROMO.titulo} · termina en <span data-cuenta-corta></span></p>` : ""}
       ${encargo ? `<p class="mp-encargo"><strong>Por encargo</strong> · La pedimos especialmente para vos y te la tenemos en pocos días. Escribinos y coordinamos.</p>` : ""}
       ${agotado ? `<p class="mp-pronto">${llegaTexto(p) ? `Llega el ${llegaTexto(p)} · avisame y te escribimos` : "Próximamente · vuelve pronto"}</p>` : ""}

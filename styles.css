@@ -1768,7 +1768,7 @@ body.con-tarjeta .pago-opciones { grid-template-columns:1fr 1fr !important; }
 .con-anuncio .navbar{top:34px}
 .con-anuncio #modal-producto-overlay,.con-anuncio .modal-overlay{top:0}
 @media (max-width:640px){.anuncio-bar{font-size:.72rem;gap:8px}.anuncio-bar>span:first-child{overflow:hidden;text-overflow:ellipsis}}
-@media (max-width:380px){.anuncio-bar>span:first-child{display:none}.anuncio-cuenta::before{content:"Navidad · ";font-weight:700}}
+@media (max-width:380px){.anuncio-bar>span:first-child{display:none}.anuncio-cuenta::before{content:"🎁 Baldo de regalo · ";font-weight:700}}
 .badge-promo{background:#e9c46a!important;color:#1a1a1a!important;font-weight:700}
 .grid-grupo--promo{border-bottom-color:#e9c46a!important}
 .grid-grupo--promo h3{color:#e9c46a!important}
@@ -1810,3 +1810,18 @@ body.con-tarjeta .pago-opciones { grid-template-columns:1fr 1fr !important; }
 .grid-grupo--promo{flex-wrap:wrap;row-gap:4px}
 .grupo-cuenta{white-space:nowrap}
 @media (max-width:420px){.grid-grupo--promo h3{font-size:1.25rem}.grupo-cuenta{font-size:.72rem!important}}
+
+/* ===== Navidad: regalo Baldo 1kg desde $110.000 ===== */
+.promo-banner{flex-wrap:wrap}
+.promo-banner-regalo{flex-basis:100%;font-size:.82rem;line-height:1.35;color:#3a2f12;background:#f6e7bf;border-radius:9px;padding:7px 10px;margin-top:2px}
+.promo-banner-regalo b{color:#1a1a1a}
+.regalo-promo{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:18px;background:linear-gradient(120deg,#1e3d24 0%,#2f5a33 60%,#3e6b3a 100%);color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(30,61,36,.25);position:relative;overflow:hidden;margin-bottom:6px}
+.regalo-promo::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(233,196,106,.18)}
+.regalo-promo img{width:84px;height:105px;object-fit:cover;border-radius:12px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3);background:#fff}
+.regalo-promo-txt{display:flex;flex-direction:column;gap:5px;position:relative;z-index:1}
+.regalo-promo-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#e9c46a;color:#1a1a1a;font-weight:700;font-size:.72rem;letter-spacing:.4px;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.regalo-promo-tag svg{width:13px;height:13px}
+.regalo-promo strong{font-family:var(--font-display);font-size:1.12rem;line-height:1.3;font-weight:700}
+.regalo-promo strong em{font-style:normal;color:#e9c46a}
+.regalo-promo-sub{font-size:.8rem;opacity:.85}
+@media (min-width:768px){.regalo-promo{padding:18px 26px 18px 18px}.regalo-promo img{width:96px;height:120px}.regalo-promo strong{font-size:1.3rem}}
