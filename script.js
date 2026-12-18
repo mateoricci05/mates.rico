@@ -372,7 +372,7 @@ const productos = [
     nombre: "Yerba Sara Coco 500g — Edición Limitada",
     descripcion: "Yerba Sara saborizada a coco, edición limitada. Libre de gluten, envase biopack sustentable. Ideal para quienes buscan un mate distinto y dulce.",
     precio: 9500,
-    stock: 4,
+    stock: 0,
     imagen: "img/yerba_sara_coco.jpg",
     categoria: "Yerbas",
     features: [
@@ -677,7 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
 const PROMO = {
   titulo: "Navidad",
   vitrina: "Ofertas de Navidad",
-  barra: "🎁 Comprando más de $110.000 te llevás 1 kg de Yerba Baldo de regalo",
+  barra: "🎁 Si tu compra supera los $110.000, te llevás 1 kg de Yerba Baldo de regalo",
   hasta: "2026-12-24T23:59:00-03:00",
 };
 
@@ -912,7 +912,7 @@ function renderizarProductos(categoria = "Todos") {
     rg.className = "regalo-promo"; rg.href = "#"; rg.setAttribute("aria-label", "Ver Yerba Baldo 1kg");
     rg.innerHTML = `<img src="img/mini/yerba_baldo.jpg" alt="Yerba Baldo 1kg" loading="lazy">
       <div class="regalo-promo-txt"><span class="regalo-promo-tag"><i data-feather="gift"></i> Regalo de Navidad</span>
-      <strong>Comprando más de ${fmt(REGALO_DESDE)}, te llevás <em>1 kg de Yerba Baldo</em> de regalo</strong>
+      <strong>Si tu compra supera los ${fmt(REGALO_DESDE)}, te llevás <em>1 kg de Yerba Baldo</em> de regalo</strong>
       <span class="regalo-promo-sub">Se suma solo a tu pedido · válido hasta el ${new Date(PROMO.hasta).getDate()}/12</span></div>`;
     rg.addEventListener("click", (e) => { e.preventDefault(); const b = productos.find(x => x.id === 5); if (b && typeof abrirModalProducto === "function") abrirModalProducto(b.id); });
     grid.appendChild(rg);
@@ -1108,7 +1108,7 @@ function abrirModalProducto(id) {
       <p class="mp-cat">${p.etiqueta || p.categoria}</p>
       <h2 class="mp-nombre">${p.nombre}</h2>
       <p class="mp-precio">${precioHtml(p)}</p>
-      ${promoActiva() && p.stock > 0 ? `<p class="mp-regalo"><i data-feather="gift"></i> Superando <b>${fmt(REGALO_DESDE)}</b> te llevás <b>1 kg de Yerba Baldo de regalo</b></p>` : ""}
+      ${promoActiva() && p.stock > 0 ? `<p class="mp-regalo"><i data-feather="gift"></i> Si tu compra supera los <b>${fmt(REGALO_DESDE)}</b>, te llevás <b>1 kg de Yerba Baldo de regalo</b></p>` : ""}
       ${tieneDescuento(p) ? `<p class="mp-promo">Oferta imperdible de ${PROMO.titulo} · termina en <span data-cuenta-corta></span></p>` : ""}
       ${encargo ? `<p class="mp-encargo"><strong>Por encargo</strong> · La pedimos especialmente para vos y te la tenemos en pocos días. Escribinos y coordinamos.</p>` : ""}
       ${agotado ? `<p class="mp-pronto">${llegaTexto(p) ? `Llega el ${llegaTexto(p)} · avisame y te escribimos` : "Próximamente · vuelve pronto"}</p>` : ""}
