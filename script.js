@@ -18,7 +18,7 @@ const productos = [
     descripcion: "Torpedo de calabaza avejentada con virola ancha de alpaca cincelada a mano con hojas, y base con patas forradas. Tiene boca ancha, ideal para cebar cómodo y armar bien la montañita. Una pieza premium para lucirse en la ronda. Bombilla no incluida.",
     precio: 85000,
     descuento: 5100,               // ← Navidad: 79900
-    stock: 0,
+    stock: 5,
     imagen: "img/torpedo_avejentado_virola_ancha.jpg",
     categoria: "Mates",
     features: [
@@ -191,6 +191,40 @@ const productos = [
       "Guarda cincelada plateada",
       "Base tipo pata clásica",
       "Acabado premium",
+      "Bombilla no incluida",
+    ],
+  },
+
+  {
+    id: 54,
+    nombre: "Imperial Rey — Cuero Repujado",
+    descripcion: "Imperial de calabaza forrado en cuero negro repujado con flores, virola ancha con guarda pampa cincelada y base con patas terminadas en bolitas doradas. Una pieza de lujo, hecha para lucirse en la ronda o para regalar. Bombilla no incluida.",
+    precio: 59900,
+    stock: 2,
+    imagen: "img/imperial_rey_cuero_repujado.jpg",
+    categoria: "Mates",
+    features: [
+      "Calabaza forrada en cuero negro",
+      "Repujado con flores a mano",
+      "Virola ancha con guarda pampa",
+      "Patas con terminación dorada",
+      "Bombilla no incluida",
+    ],
+  },
+
+  {
+    id: 55,
+    nombre: "Imperial Animal Print — Cuero con Pelo",
+    descripcion: "Imperial de calabaza forrado en cuero vacuno con pelo, blanco y negro, con virola ancha cincelada y base de cuero. Cada uno es único: las manchas y la guarda de la virola cambian de pieza a pieza. Bombilla no incluida.",
+    precio: 49900,
+    stock: 2,
+    imagen: "img/imperial_animal_print.jpg",
+    categoria: "Mates",
+    features: [
+      "Calabaza forrada en cuero con pelo",
+      "Diseño animal print único",
+      "Virola ancha cincelada",
+      "Base de cuero",
       "Bombilla no incluida",
     ],
   },
@@ -405,7 +439,7 @@ const productos = [
     nombre: "Yerbera de Gamuza — Sol de Mayo",
     descripcion: "Yerbera de gamuza con el Sol de Mayo grabado y cierre. Entran 250g de yerba: ideal para llevar en la matera, el auto o la mochila sin que se te desparrame nada.",
     precio: 14000,
-    stock: 0,
+    stock: 5,
     imagen: "img/yerbera_gamuza_sol_de_mayo.jpg",
     categoria: "Materas",
     features: [
@@ -487,6 +521,23 @@ const productos = [
   },
 
   {
+    id: 56,
+    nombre: "Bombillón Purinox — Pico de Loro",
+    descripcion: "Bombillón Purinox de acero inoxidable con pico de loro curvo y filtro tipo cuchara grande, que no se tapa. Cómodo para tomar, fácil de limpiar y viene en su funda. Calidad que dura años.",
+    precio: 36000,
+    stock: 2,
+    imagen: "img/bombillon_purinox_pico_de_loro.jpg",
+    categoria: "Bombillas",
+    features: [
+      "Marca Purinox",
+      "Acero inoxidable",
+      "Pico de loro curvo",
+      "Filtro tipo cuchara",
+      "Viene con funda",
+    ],
+  },
+
+  {
     id: 42,
     nombre: "Bombillón Pampa — Alpaca y Bronce",
     descripcion: "Bombillón de alpaca y bronce, con cuerpo trenzado y filtro cuchara. Terminación combinada que le da un brillo distinto a la ronda de mate.",
@@ -561,8 +612,8 @@ const productos = [
     nombre: "Termo 1L Acero Inoxidable — Full Negro",
     descripcion: "Termo de 1 litro en acero inoxidable, todo negro. Mantiene el agua caliente por horas. El compañero ideal para matear donde vayas.",
     precio: 28000,
-    stock: 0,
-    imagen: "img/termo_1l_negro.jpg",
+    stock: 5,
+    imagen: "img/termo_1l_negro_v2.jpg",
     categoria: "Materas",
     features: [
       "Capacidad 1 litro",
@@ -1197,7 +1248,7 @@ function abrirModalProducto(id) {
 // Foto de la ficha: aparece al instante la versión liviana (ya bajada en el catálogo)
 // y se cambia sola por la grande cuando termina de cargar, sin saltos.
 // Proporción de cada foto (ancho/alto) para reservar el espacio exacto y que no salte
-const PROPORCION_FOTO = {"img/baldo_5kg.jpg": "900/1125", "img/bombilla_acero.jpg": "900/1125", "img/bombillon_obrero.jpg": "1050/1400", "img/bombillon_oro.jpg": "1050/1400", "img/bombillon_pampa.jpg": "1050/1400", "img/bombillon_pico_de_loro.jpg": "900/1200", "img/bombillon_trenzado_alpaca.jpg": "900/1125", "img/box_dia_de_la_madre.jpg": "900/968", "img/camionero_cincelado_v2.jpg": "900/1125", "img/camionero_criollo_v3.jpg": "900/1125", "img/canasta_cuero_crudo.jpg": "900/1200", "img/grabado_esa_es_mi_mama.jpg": "600/600", "img/grabado_te_amo_ma.jpg": "600/600", "img/imperial_algarrobo_v2.jpg": "900/1125", "img/imperial_negro_v2.jpg": "900/1125", "img/kit_matera_negra.jpg": "900/1125", "img/latas_baldo.jpg": "900/1200", "img/mate_coquito_v2.jpg": "900/1125", "img/mate_galleta.jpg": "900/1125", "img/mate_galleta_simple.jpg": "1050/1400", "img/mate_porito.jpg": "900/1125", "img/mate_ranchero_v2.jpg": "900/1125", "img/mate_torpedo_uruguayo.jpg": "900/1125", "img/stanley_system_azul.jpg": "900/1125", "img/stanley_system_negro.jpg": "900/1125", "img/termo_1l.jpg": "900/1125", "img/termo_1l_negro.jpg": "900/1125", "img/torpedo_avejentado_sol_de_mayo.jpg": "1050/1400", "img/torpedo_avejentado_virola_ancha.jpg": "900/1125", "img/torpedo_base_canasta.jpg": "1050/1400", "img/torpedo_borravino.jpg": "1050/1400", "img/torpedo_cuero_crudo_lacre.jpg": "1050/1400", "img/torpedo_negro.jpg": "1050/1400", "img/torpedo_uruguayo_v2.jpg": "900/1125", "img/yerba_baldo.jpg": "900/1125", "img/yerba_esmeralda.jpg": "1050/1400", "img/yerba_sara_coco.jpg": "1050/1400", "img/yerba_verdecita.jpg": "900/1125", "img/yerbera_gamuza_sol_de_mayo.jpg": "900/1125"};
+const PROPORCION_FOTO = {"img/baldo_5kg.jpg": "900/1125", "img/bombilla_acero.jpg": "900/1125", "img/bombillon_obrero.jpg": "1050/1400", "img/bombillon_oro.jpg": "1050/1400", "img/bombillon_pampa.jpg": "1050/1400", "img/bombillon_pico_de_loro.jpg": "900/1200", "img/bombillon_trenzado_alpaca.jpg": "900/1125", "img/box_dia_de_la_madre.jpg": "900/968", "img/camionero_cincelado_v2.jpg": "900/1125", "img/camionero_criollo_v3.jpg": "900/1125", "img/canasta_cuero_crudo.jpg": "900/1200", "img/grabado_esa_es_mi_mama.jpg": "600/600", "img/grabado_te_amo_ma.jpg": "600/600", "img/imperial_algarrobo_v2.jpg": "900/1125", "img/imperial_negro_v2.jpg": "900/1125", "img/kit_matera_negra.jpg": "900/1125", "img/latas_baldo.jpg": "900/1200", "img/mate_coquito_v2.jpg": "900/1125", "img/mate_galleta.jpg": "900/1125", "img/mate_galleta_simple.jpg": "1050/1400", "img/mate_porito.jpg": "900/1125", "img/mate_ranchero_v2.jpg": "900/1125", "img/mate_torpedo_uruguayo.jpg": "900/1125", "img/stanley_system_azul.jpg": "900/1125", "img/stanley_system_negro.jpg": "900/1125", "img/termo_1l.jpg": "900/1125", "img/termo_1l_negro.jpg": "900/1125", "img/torpedo_avejentado_sol_de_mayo.jpg": "1050/1400", "img/torpedo_avejentado_virola_ancha.jpg": "900/1125", "img/torpedo_base_canasta.jpg": "1050/1400", "img/torpedo_borravino.jpg": "1050/1400", "img/torpedo_cuero_crudo_lacre.jpg": "1050/1400", "img/torpedo_negro.jpg": "1050/1400", "img/torpedo_uruguayo_v2.jpg": "900/1125", "img/yerba_baldo.jpg": "900/1125", "img/yerba_esmeralda.jpg": "1050/1400", "img/yerba_sara_coco.jpg": "1050/1400", "img/yerba_verdecita.jpg": "900/1125", "img/yerbera_gamuza_sol_de_mayo.jpg": "900/1125", "img/imperial_rey_cuero_repujado.jpg": "900/1125", "img/imperial_animal_print.jpg": "900/1125", "img/bombillon_purinox_pico_de_loro.jpg": "900/1125", "img/termo_1l_negro_v2.jpg": "900/1125"};
 const proporciones = Object.assign({}, PROPORCION_FOTO);
 function proporcionFoto(p) {
   if (proporciones[p.imagen]) return proporciones[p.imagen];
