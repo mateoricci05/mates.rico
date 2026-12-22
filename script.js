@@ -52,7 +52,7 @@ const productos = [
     descripcion: "Torpedo de calabaza avejentada con virola plateada cincelada al lacre y aplique de Sol de Mayo en bronce. Una pieza con identidad bien argentina. Bombilla no incluida.",
     precio: 60000,
     descuento: 2100,               // ← Navidad: 57900
-    stock: 2,
+    stock: 0,
     imagen: "img/torpedo_avejentado_sol_de_mayo.jpg",
     categoria: "Mates",
     features: [
@@ -101,7 +101,7 @@ const productos = [
     descripcion: "Torpedo de calabaza con cuero crudo natural y virola plateada cincelada al lacre, con motivos florales. Costura en tiento. Bombilla no incluida.",
     precio: 60000,
     descuento: 5100,               // ← Navidad: 54900
-    stock: 2,
+    stock: 0,
     imagen: "img/torpedo_cuero_crudo_lacre.jpg",
     categoria: "Mates",
     features: [
