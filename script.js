@@ -491,7 +491,7 @@ const productos = [
     descripcion: "Bombillón de 16cm, combinación de alpaca y bronce, con cuerpo trenzado y filtro cuchara. Un brillo distinto para destacar en la ronda de mate.",
     precio: 32000,
     descuento: 2000,               // ← Navidad: 30000
-    stock: 1,
+    stock: 0,
     imagen: "img/bombillon_oro.jpg",
     categoria: "Bombillas",
     features: [
@@ -508,7 +508,7 @@ const productos = [
     descripcion: "Bombillón de alpaca 100% con cuerpo trenzado, virolas labradas y filtro cuchara. Pico ancho y cómodo, no se tapa. Un clásico que dura toda la vida.",
     precio: 31000,
     descuento: 1000,               // ← Navidad: 30000
-    stock: 1,
+    stock: 0,
     imagen: "img/bombillon_trenzado_alpaca.jpg",
     categoria: "Bombillas",
     features: [
