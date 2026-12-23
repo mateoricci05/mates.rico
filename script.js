@@ -35,7 +35,7 @@ const productos = [
     descripcion: "Torpedo criollo con base canasta premium y virola cincelada al lacre. Terminación de alta gama, con guarda plateada trabajada a mano. Bombilla no incluida.",
     precio: 50000,
     descuento: 2100,               // ← Navidad: 47900
-    stock: 2,
+    stock: 0,
     imagen: "img/torpedo_base_canasta.jpg",
     categoria: "Mates",
     features: [
