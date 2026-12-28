@@ -580,7 +580,7 @@ const productos = [
     descripcion: "Canasta de mano en cuero ancho de Laguna, forrada en gamuza por dentro. Asas trenzadas a mano, resistentes y con mucho estilo. Ideal para llevar todo el set de mate junto — yerba, bombilla y termo — con onda y prolijidad.",
     precio: 70000,
     descuento: 2100,               // ← Navidad: 67900
-    stock: 1,
+    stock: 0,
     imagen: "img/canasta_cuero_crudo.jpg",
     categoria: "Materas",
     features: [
